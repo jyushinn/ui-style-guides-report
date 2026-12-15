@@ -1,4 +1,4 @@
-# UI Style Guides (1980–2026): 46 Years of Empirical Evolution
+# 1980–2026: What Happened to UI Style Guides?
 
 Interactive bilingual (**English default** / Chinese toggle) static report analyzing **146 primary-source documents** (**28,068 pages**, **9.35M words**, **394 verified quotes**) across **33 platform ecosystems** from [aresluna.org/ui-style-guides](https://aresluna.org/ui-style-guides/) plus four live 2026 official design specifications.
 

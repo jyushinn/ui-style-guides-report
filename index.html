@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>UI Style Guides (1980–2026): 46 Years of Evolution &amp; Empirical Study</title>
+<title>1980–2026: What Happened to UI Style Guides?</title>
 <meta name="description" content="Primary-source empirical analysis of 146 UI style guides (1980–2026, 28,068 pages, 9.35M words) across 33 ecosystems with interactive data visualizations and 25 open-licensed &amp; ink-sketch plates." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="UI Style Guides (1980–2026): 46 Years of Empirical Evolution" />
+<meta property="og:title" content="1980–2026: What Happened to UI Style Guides?" />
 <meta property="og:description" content="146 primary documents, 28,068 pages, 9.35M words, 394 verified quotes — interactive bilingual report." />
 <meta property="og:image" content="https://jyushinn.github.io/ui-style-guides-report/assets/plates/sketch_panorama.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -85,20 +85,6 @@ body {
   pointer-events: none;
 }
 
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--rule);
-}
-.header-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 58px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-}
-.brand {
-  font-family: var(--font-display); font-size: 1.32rem; font-weight: 400;
-  color: var(--ink); text-decoration: none; white-space: nowrap;
-}
 .ms-icon {
   width: 18px; height: 18px; display: inline-block; flex-shrink: 0;
   fill: currentColor; vertical-align: middle;
@@ -106,23 +92,32 @@ body {
 .ms-icon.sm { width: 15px; height: 15px; }
 .ms-icon.lg { width: 20px; height: 20px; }
 
-.header-actions { display: flex; align-items: center; gap: 8px; }
+.floating-actions {
+  position: fixed; top: 18px; right: 22px; z-index: 60;
+  display: flex; align-items: center; gap: 8px;
+}
 .lang-toggle {
-  appearance: none; background: transparent; color: var(--muted);
+  appearance: none;
+  background: color-mix(in srgb, var(--paper-2) 86%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink-2);
   border: 1px solid var(--rule-strong); border-radius: var(--radius);
   height: 34px; padding: 0 11px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
   cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
   transition: color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), background-color var(--motion-fast) var(--ease);
 }
-.lang-toggle:hover { color: var(--ink); border-color: var(--ink); background: var(--paper-3); }
+.lang-toggle:hover { color: var(--ink); border-color: var(--ink); background: var(--paper-2); }
 .theme-toggle {
-  appearance: none; background: transparent; color: var(--muted);
+  appearance: none;
+  background: color-mix(in srgb, var(--paper-2) 86%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink-2);
   border: 1px solid var(--rule-strong); border-radius: var(--radius);
   width: 34px; height: 34px; padding: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
   transition: color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), background-color var(--motion-fast) var(--ease);
 }
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink); background: var(--paper-3); }
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink); background: var(--paper-2); }
 /* Floating Side Table of Contents — visible only on large desktop viewports */
 .side-toc {
   position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 45;
@@ -170,17 +165,17 @@ body {
   .side-toc { display: flex; }
 }
 @media (min-width: 1320px) and (max-width: 1580px) {
-  .wrap, .header-inner {
+  .wrap {
     max-width: 1160px;
     margin-left: max(24px, calc((100vw - 1160px - 196px) / 2));
     margin-right: 196px;
     width: auto;
   }
 }
-@media print { .side-toc, .back-top { display: none !important; } }
+@media print { .floating-actions, .side-toc, .back-top { display: none !important; } }
 
 /* Hero — calm editorial scale */
-.hero { padding: 56px 0 60px; border-bottom: 1px solid var(--rule); }
+.hero { padding: 68px 0 60px; border-bottom: 1px solid var(--rule); }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr); gap: 48px; align-items: center;
 }
@@ -189,23 +184,19 @@ body {
 }
 .hero h1 {
   font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(2.05rem, 3.35vw, 3.15rem);
-  line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 18px; color: var(--ink);
-  overflow-wrap: break-word;
+  font-size: clamp(1.92rem, 2.9vw, 2.78rem);
+  line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 18px; color: var(--ink);
+  overflow-wrap: break-word; text-wrap: balance;
+}
+html[lang="zh-CN"] .hero h1 {
+  font-size: clamp(1.72rem, 2.55vw, 2.48rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
 }
 .hero-conclusion {
-  margin: 0 0 30px; color: var(--ink-2); max-width: min(46ch, 100%); font-size: 1.03rem; line-height: 1.72;
+  margin: 0; color: var(--ink-2); max-width: min(50ch, 100%); font-size: 1.02rem; line-height: 1.74;
 }
-.hero-stats {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--rule); padding-top: 18px; gap: 14px 20px;
-}
-.stat-num {
-  font-family: var(--font-mono); font-size: 1.18rem; font-weight: 600;
-  color: var(--ink); line-height: 1.15; letter-spacing: -0.02em;
-}
-.stat-num.focal { color: var(--ink); }
-.stat-lbl { font-size: var(--text-sm); color: var(--muted); margin-top: 4px; }
+.hero-conclusion strong { color: var(--ink); font-weight: 600; }
 
 
 /* v3 Architectural Typography & Enlarged Key Statements */
@@ -258,7 +249,7 @@ body {
 .svg-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 svg.pub { display: block; width: 100%; height: auto; }
 
-section.sec { padding: 72px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 64px; }
+section.sec { padding: 72px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
 section.sec:last-of-type { border-bottom: none; }
 .sec-head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -688,10 +679,10 @@ footer.site-footer p { margin: 4px 0; }
   .panorama-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .wrap, .header-inner { padding: 0 18px; }
-  .hero { padding: 36px 0 40px; }
+  .wrap { padding: 0 18px; }
+  .floating-actions { top: 14px; right: 16px; }
+  .hero { padding: 66px 0 40px; }
   .hero h1 { font-size: 1.78rem; }
-  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m-cmp, .pat-plates, .pat-plates.triple, .plates-grid, .panorama-steps { grid-template-columns: 1fr; }
   .diagram-frame { padding: 16px; max-width: 100%; overflow: hidden; }
   section.sec { padding: 48px 0; }
@@ -705,7 +696,7 @@ footer.site-footer p { margin: 4px 0; }
   .motion-controls { display: none !important; }
 }
 @media print {
-  .site-header, .read-progress, .motion-controls, .tip, .side-toc, .back-top, .lightbox { display: none !important; }
+  .floating-actions, .read-progress, .motion-controls, .tip, .side-toc, .back-top, .lightbox { display: none !important; }
   .js-anim .reveal, .motion-ready [data-motion-item] { opacity: 1 !important; transform: none !important; }
   .draw-line { stroke-dashoffset: 0 !important; }
   .bar-fill { transform: scaleX(1) !important; }
@@ -718,31 +709,18 @@ footer.site-footer p { margin: 4px 0; }
 
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="#top">UI Style Guides · 1980–2026</a>
-    <div class="header-actions">
-      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language"></button>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme"></button>
-    </div>
-  </div>
-</header>
+<div class="floating-actions" role="region" aria-label="Display Controls">
+  <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language"></button>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme"></button>
+</div>
 
 <main id="top" class="wrap">
 
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <h1 data-i18n-html="hero_h1">1980–2026 界面设计指南<br>46 年演进与实证研究</h1>
-        <p class="hero-conclusion" data-i18n="hero_conclusion">基于 aresluna.org/ui-style-guides 全站 117 份完整 PDF、25 个历史站点与 4 套 2026 官方规范的实证分析：视觉风格周期性轮换，真正沉淀下来的设计规则始终锚定在生理边界、输入模态与可逆容错之上。</p>
-        <div class="hero-stats">
-          <div><div class="stat-num focal" data-count="146">146</div><div class="stat-lbl" data-i18n="stat_docs">解析文档</div></div>
-          <div><div class="stat-num" data-count="28068">28,068</div><div class="stat-lbl" data-i18n="stat_pages">PDF 与 HTML 总页</div></div>
-          <div><div class="stat-num" id="stat-words">934.7 万</div><div class="stat-lbl" data-i18n="stat_words">正文词数</div></div>
-          <div><div class="stat-num" data-count="33">33</div><div class="stat-lbl" data-i18n="stat_eco">平台生态</div></div>
-          <div><div class="stat-num" id="stat-years">46 年</div><div class="stat-lbl" data-i18n="stat_span">1980 Lisa 至 2026</div></div>
-          <div><div class="stat-num" data-count="394">394</div><div class="stat-lbl" data-i18n="stat_quotes">核验原文引文</div></div>
-        </div>
+        <h1 data-i18n-html="hero_h1">1980–2026<br>界面设计指南发生了什么？</h1>
+        <p class="hero-conclusion" data-i18n-html="hero_conclusion">基于 aresluna.org/ui-style-guides 与 4 套 2026 官方规范，实证解析 1980 年 Lisa 至 2026 年 <strong>46 年</strong>间、覆盖 <strong>33</strong> 个平台生态的 <strong>146</strong> 份指南（117 份 PDF、25 个历史站点与 4 套当代规范），合计 <strong>28,068</strong> 页、<strong>934.7 万</strong>词与 <strong>394</strong> 条核验原话。视觉风格周期性轮换，真正留存的设计规则始终锚定在生理边界、输入模态与可逆容错之上。</p>
       </div>
 
       <div class="diagram-frame">
@@ -1076,15 +1054,12 @@ const msIcon = (name, cls = "") => `<svg class="ms-icon ${cls}" viewBox="0 -960 
 
 const UI = {
   zh: {
-    doc_title: "1980–2026 界面设计指南：46 年演进与实证研究",
+    doc_title: "1980–2026 界面设计指南发生了什么？",
     nav_topology: "演进拓扑", nav_governance: "体裁与阶段", nav_heatmap: "词频热力",
     nav_ergonomics: "热区人因", nav_patterns: "模式谱系", nav_mistakes: "重蹈覆辙",
     nav_future: "未来与观察", nav_plates: "图版库", nav_archive: "档案库",
-    hero_h1: "1980–2026 界面设计指南<br>46 年演进与实证研究",
-    hero_conclusion: "基于 aresluna.org/ui-style-guides 全站 117 份完整 PDF、25 个历史站点与 4 套 2026 官方规范的实证分析：视觉风格周期性轮换，真正沉淀下来的设计规则始终锚定在生理边界、输入模态与可逆容错之上。",
-    stat_docs: "解析文档", stat_pages: "PDF 与 HTML 总页", stat_words: "正文词数",
-    stat_eco: "平台生态", stat_span: "1980 Lisa 至 2026", stat_quotes: "核验原文引文",
-    stat_words_val: "934.7 万", stat_years_val: "46 年",
+    hero_h1: "1980–2026<br>界面设计指南发生了什么？",
+    hero_conclusion: "基于 aresluna.org/ui-style-guides 与 4 套 2026 官方规范，实证解析 1980 年 Lisa 至 2026 年 <strong>46 年</strong>间、覆盖 <strong>33</strong> 个平台生态的 <strong>146</strong> 份指南（117 份 PDF、25 个历史站点与 4 套当代规范），合计 <strong>28,068</strong> 页、<strong>934.7 万</strong>词与 <strong>394</strong> 条核验原话。视觉风格周期性轮换，真正留存的设计规则始终锚定在生理边界、输入模态与可逆容错之上。",
     kpi1_t: "鼠标指针词频降幅", kpi2_t: "通知与注意负荷增幅",
     kpi3_t: "无障碍词频历史峰值", kpi3_s: "由 5.7 升至每十万词 270.8 次",
     kpi4_n: "9 个月", kpi4_t: "激进扁平化最短回调", kpi4_s: "iOS 7.0 去边界 → iOS 7.1 恢复边界",
@@ -1167,15 +1142,12 @@ const UI = {
     theme_to_dark: "切换至深色模式", theme_to_light: "切换至浅色模式", lang_btn: "EN", lang_aria: "Switch to English"
   },
   en: {
-    doc_title: "UI Style Guides (1980–2026): 46 Years of Evolution & Empirical Study",
+    doc_title: "1980–2026: What Happened to UI Style Guides?",
     nav_topology: "Topology", nav_governance: "Governance", nav_heatmap: "Lexicon",
     nav_ergonomics: "Ergonomics", nav_patterns: "Patterns", nav_mistakes: "Relapses",
     nav_future: "Directions", nav_plates: "Plates", nav_archive: "Archive",
-    hero_h1: "1980–2026 UI Style Guides<br>46 Years of Empirical Evolution",
-    hero_conclusion: "Primary-source analysis of 117 complete PDFs, 25 archived websites, and 4 live 2026 specs from aresluna.org/ui-style-guides: visual skins cycle continuously, while durable rules remain anchored in human physiology, input modalities, and reversibility.",
-    stat_docs: "Parsed Docs", stat_pages: "PDF & HTML Pages", stat_words: "Corpus Words",
-    stat_eco: "Ecosystems", stat_span: "1980 Lisa to 2026", stat_quotes: "Verified Quotes",
-    stat_words_val: "9.35M", stat_years_val: "46 yrs",
+    hero_h1: "1980–2026:<br>What Happened to UI Style Guides?",
+    hero_conclusion: "Empirical analysis of <strong>146</strong> primary documents (117 PDFs, 25 archived sites, and 4 live 2026 specs) spanning <strong>46 years</strong> (1980 Lisa to 2026) across <strong>33</strong> ecosystems from aresluna.org/ui-style-guides, totaling <strong>28,068</strong> pages, <strong>9.35M</strong> words, and <strong>394</strong> verified quotes. Visual skins cycle continuously, while durable rules stay anchored in human physiology, input modalities, and reversibility.",
     kpi1_t: "Mouse & Pointer Term Drop", kpi2_t: "Notification & Attention Surge",
     kpi3_t: "Accessibility Peak Frequency", kpi3_s: "Rose from 5.7 to 270.8 per 100k words",
     kpi4_n: "9 mos", kpi4_t: "Fastest Flat-UI Rollback", kpi4_s: "iOS 7.0 borderless → iOS 7.1 restored bounds",
@@ -1368,19 +1340,6 @@ window.addEventListener("scroll", () => {
     progTicking = false;
   });
 }, { passive: true });
-
-if (!prefersReduced) {
-  document.querySelectorAll("[data-count]").forEach(el => {
-    const target = Number(el.dataset.count), isFloat = String(el.dataset.count).includes(".");
-    const t0 = performance.now(), dur = 460;
-    function tick(now) {
-      const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3), v = target * ease;
-      el.textContent = isFloat ? v.toFixed(1) : Math.round(v).toLocaleString();
-      if (k < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-}
 
 function revealVisibleNow() {
   const vh = window.innerHeight || 900;
@@ -2124,8 +2083,6 @@ function applyLanguage(nextLang) {
     const k = el.dataset.i18nHtml;
     if (T()[k] !== undefined) el.innerHTML = T()[k];
   });
-  document.getElementById("stat-words").textContent = T().stat_words_val;
-  document.getElementById("stat-years").textContent = T().stat_years_val;
 
   renderHeroHorizon();
   renderPanoramaAndStaticPlates();

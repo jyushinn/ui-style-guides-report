@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="dcHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#16171A" stroke-width="0.65" opacity="0.22"/>
+    </pattern>
+    <pattern id="dcBlue" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2148B8" stroke-width="0.8" opacity="0.28"/>
+    </pattern>
+    <pattern id="dcRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C83E2B" stroke-width="0.8" opacity="0.32"/>
+    </pattern>
+    <filter id="dcInk" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="#F8F7F4"/>
+  <rect x="26" y="24" width="908" height="492" fill="none" stroke="#16171A" stroke-width="0.6" opacity="0.22"/>
+  <line x1="68" y1="274" x2="892" y2="274" stroke="#16171A" stroke-width="1" stroke-dasharray="6 5" opacity="0.35"/>
+
+  <g filter="url(#dcInk)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- TOP TIER: Icon-Only Navigation (Hesitation / Eye-Tracking Maze) -->
+    <!-- Stylized eye icon at left -->
+    <g transform="translate(88,108)">
+      <path d="M0,26 C18,2 54,2 72,26 C54,50 18,50 0,26 Z" fill="#FFFFFF" stroke="#16171A" stroke-width="2"/>
+      <circle cx="36" cy="26" r="11" fill="url(#dcRed)" stroke="#C83E2B" stroke-width="1.8"/>
+      <circle cx="36" cy="26" r="4.5" fill="#16171A"/>
+    </g>
+
+    <!-- Bar frame (icon-only) -->
+    <rect x="220" y="152" width="644" height="74" rx="14" fill="url(#dcHatch)" stroke="none" transform="translate(6,6)"/>
+    <rect x="220" y="152" width="644" height="74" rx="14" fill="#FFFFFF" stroke="#16171A" stroke-width="2"/>
+
+    <!-- 5 cryptic abstract icons without labels -->
+    <g stroke="#16171A" stroke-width="1.9" fill="none">
+      <!-- Icon 1: intersecting rings -->
+      <circle cx="288" cy="189" r="14"/><circle cx="300" cy="189" r="14"/>
+      <!-- Icon 2: abstract folded chevron -->
+      <polygon points="416,174 434,184 422,204 406,192"/>
+      <!-- Icon 3: ambiguous hexagon + dot -->
+      <polygon points="542,172 558,181 558,197 542,206 526,197 526,181"/>
+      <circle cx="542" cy="189" r="4" fill="#16171A"/>
+      <!-- Icon 4: crossed diamond -->
+      <polygon points="668,172 684,189 668,206 652,189"/>
+      <line x1="658" y1="189" x2="678" y2="189"/>
+      <!-- Icon 5: triple wave -->
+      <path d="M778,180 Q790,170 802,180 T820,180 M778,194 Q790,184 802,194 T820,194"/>
+    </g>
+
+    <!-- Erratic vermilion gaze bounces looping back and forth -->
+    <path d="M168,134 C224,78 268,94 294,158 C332,76 388,82 420,158 C464,74 514,72 542,158 C590,82 642,88 668,158 C610,118 486,102 424,142"
+          fill="none" stroke="#C83E2B" stroke-width="2.1" stroke-dasharray="6 4"/>
+    <!-- Confusion fixation nodes -->
+    <g fill="#F8F7F4" stroke="#C83E2B" stroke-width="1.8">
+      <circle cx="294" cy="144" r="6"/><circle cx="420" cy="144" r="7.5"/>
+      <circle cx="542" cy="144" r="9"/><circle cx="668" cy="144" r="6.5"/>
+    </g>
+    <!-- Hesitation cross sparks -->
+    <g stroke="#C83E2B" stroke-width="1.6">
+      <line x1="536" y1="112" x2="548" y2="124"/><line x1="548" y1="112" x2="536" y2="124"/>
+      <circle cx="798" cy="144" r="5" fill="none" stroke-dasharray="2 2"/>
+    </g>
+
+    <!-- BOTTOM TIER: Dual-Coded Icon + Label Navigation (Direct Confident Acquisition) -->
+    <!-- Stylized eye icon at left -->
+    <g transform="translate(88,368)">
+      <path d="M0,26 C18,2 54,2 72,26 C54,50 18,50 0,26 Z" fill="#FFFFFF" stroke="#16171A" stroke-width="2"/>
+      <circle cx="36" cy="26" r="11" fill="url(#dcBlue)" stroke="#2148B8" stroke-width="1.8"/>
+      <circle cx="36" cy="26" r="4.5" fill="#16171A"/>
+    </g>
+
+    <!-- Bar frame (icon + clear label bars) -->
+    <rect x="220" y="346" width="644" height="96" rx="14" fill="url(#dcHatch)" stroke="none" transform="translate(6,6)"/>
+    <rect x="220" y="346" width="644" height="96" rx="14" fill="#FFFFFF" stroke="#16171A" stroke-width="2"/>
+
+    <!-- Active target slot highlight in cobalt (slot 3) -->
+    <rect x="484" y="356" width="116" height="76" rx="10" fill="url(#dcBlue)" stroke="#2148B8" stroke-width="2"/>
+
+    <!-- 5 crisp icons WITH paired solid horizontal label bars below each -->
+    <g stroke="#16171A" stroke-width="1.8" fill="none">
+      <!-- Slot 1 -->
+      <path d="M282,386 L294,374 L306,386 V398 H282 Z"/>
+      <rect x="266" y="410" width="56" height="7" rx="3.5" fill="#16171A" stroke="none" opacity="0.72"/>
+      <!-- Slot 2 -->
+      <circle cx="416" cy="384" r="10"/><line x1="423" y1="391" x2="430" y2="398"/>
+      <rect x="392" y="410" width="56" height="7" rx="3.5" fill="#16171A" stroke="none" opacity="0.72"/>
+      <!-- Slot 3 (TARGET — highlighted cobalt) -->
+      <rect x="528" y="372" width="28" height="24" rx="4" stroke="#2148B8" stroke-width="2.2" fill="#FFFFFF"/>
+      <line x1="534" y1="382" x2="550" y2="382" stroke="#2148B8" stroke-width="2"/>
+      <line x1="534" y1="389" x2="546" y2="389" stroke="#2148B8" stroke-width="1.6"/>
+      <rect x="512" y="410" width="60" height="8" rx="4" fill="#2148B8" stroke="none"/>
+      <!-- Slot 4 -->
+      <path d="M656,374 H680 V396 H656 Z M662,382 H674 M662,389 H670"/>
+      <rect x="640" y="410" width="56" height="7" rx="3.5" fill="#16171A" stroke="none" opacity="0.72"/>
+      <!-- Slot 5 -->
+      <circle cx="798" cy="385" r="11"/><circle cx="798" cy="385" r="4"/>
+      <rect x="770" y="410" width="56" height="7" rx="3.5" fill="#16171A" stroke="none" opacity="0.72"/>
+    </g>
+
+    <!-- Single confident straight cobalt acquisition trajectory directly to Slot 3 -->
+    <path d="M168,394 C260,308 424,296 534,348" fill="none" stroke="#2148B8" stroke-width="2.8"/>
+    <path d="M521,349 L536,349 L530,336" fill="none" stroke="#2148B8" stroke-width="2.6"/>
+    <!-- Clean confirmation check circle -->
+    <circle cx="584" cy="340" r="14" fill="#FFFFFF" stroke="#2148B8" stroke-width="2"/>
+    <polyline points="577,340 582,345 591,334" fill="none" stroke="#2148B8" stroke-width="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <pattern id="hatch45" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#16171A" stroke-width="0.65" opacity="0.24"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#C83E2B" stroke-width="0.85" opacity="0.34"/>
+    </pattern>
+    <pattern id="hatchBlue" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2148B8" stroke-width="0.8" opacity="0.28"/>
+    </pattern>
+    <filter id="inkRough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="#F8F7F4"/>
+  <!-- Drafting border & tick marks -->
+  <rect x="26" y="24" width="908" height="492" fill="none" stroke="#16171A" stroke-width="0.6" opacity="0.22"/>
+  <g stroke="#16171A" stroke-width="0.6" opacity="0.3">
+    <line x1="480" y1="16" x2="480" y2="34"/><line x1="480" y1="506" x2="480" y2="524"/>
+    <line x1="16" y1="270" x2="36" y2="270"/><line x1="924" y1="270" x2="944" y2="270"/>
+  </g>
+  <g filter="url(#inkRough)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle drafting construction lines -->
+    <g stroke="#16171A" stroke-width="0.6" stroke-dasharray="4 4" opacity="0.28" fill="none">
+      <line x1="480" y1="68" x2="480" y2="480"/>
+      <line x1="120" y1="265" x2="840" y2="265"/>
+      <circle cx="480" cy="265" r="168"/>
+    </g>
+
+    <!-- CENTER: Tilted handheld display device + ergonomic grip -->
+    <g transform="translate(384,112) rotate(-6 96 155)">
+      <!-- Drop shadow hatching -->
+      <rect x="14" y="14" width="188" height="316" rx="26" fill="url(#hatch45)" stroke="none"/>
+      <!-- Outer chassis -->
+      <rect x="0" y="0" width="188" height="316" rx="26" fill="#F8F7F4" stroke="#16171A" stroke-width="2.4"/>
+      <rect x="7" y="7" width="174" height="302" rx="21" fill="#FFFFFF" stroke="#16171A" stroke-width="1.2"/>
+      <!-- Top speaker bar -->
+      <line x1="74" y1="22" x2="114" y2="22" stroke="#16171A" stroke-width="2.2"/>
+      <!-- High-contrast screen UI wireframe -->
+      <rect x="20" y="42" width="148" height="44" rx="8" fill="url(#hatchBlue)" stroke="#2148B8" stroke-width="1.4"/>
+      <line x1="34" y1="60" x2="118" y2="60" stroke="#16171A" stroke-width="2.4"/>
+      <line x1="34" y1="72" x2="92" y2="72" stroke="#16171A" stroke-width="1.1" opacity="0.5"/>
+      <!-- List rows -->
+      <rect x="20" y="100" width="148" height="82" rx="8" fill="#F8F7F4" stroke="#16171A" stroke-width="1.2"/>
+      <line x1="34" y1="122" x2="146" y2="122" stroke="#16171A" stroke-width="1.5"/>
+      <line x1="34" y1="142" x2="132" y2="142" stroke="#16171A" stroke-width="1.2" opacity="0.6"/>
+      <line x1="34" y1="162" x2="112" y2="162" stroke="#16171A" stroke-width="1.2" opacity="0.6"/>
+      <!-- Bottom safe action zone -->
+      <rect x="20" y="218" width="96" height="36" rx="18" fill="#FFFFFF" stroke="#16171A" stroke-width="1.5"/>
+      <rect x="124" y="218" width="44" height="36" rx="8" fill="url(#hatchRed)" stroke="#C83E2B" stroke-width="1.8"/>
+      <line x1="68" y1="292" x2="120" y2="292" stroke="#16171A" stroke-width="2.6"/>
+    </g>
+
+    <!-- Stylized ergonomic palm wrap cleanly behind/around lower-right of device -->
+    <path d="M538,308 C566,304 588,322 590,352 C594,394 574,446 534,468 C496,488 450,484 424,460 C412,448 408,432 412,418 L434,412 L538,308 Z"
+          fill="#F8F7F4" stroke="none"/>
+    <path d="M538,308 C566,304 588,322 590,352 C594,394 574,446 534,468 C496,488 450,484 424,460 C414,450 410,436 413,422"
+          fill="none" stroke="#16171A" stroke-width="2.1"/>
+    <!-- Thumb resting cleanly across lower screen -->
+    <path d="M548,334 C520,330 492,340 472,358 C458,370 468,390 488,390 C512,390 538,378 556,368"
+          fill="#F8F7F4" stroke="#16171A" stroke-width="2"/>
+    <!-- Left-edge gripping fingertips -->
+    <path d="M402,216 C382,218 378,242 398,248 M396,254 C376,258 374,282 394,286 M394,292 C376,298 376,320 396,322"
+          fill="#F8F7F4" stroke="#16171A" stroke-width="1.9"/>
+
+    <!-- CALLOUT 1 (TOP LEFT): Outdoor Glare & Rain Friction Deflection -->
+    <g transform="translate(76,78)">
+      <rect x="0" y="0" width="224" height="148" rx="8" fill="#FFFFFF" stroke="#16171A" stroke-width="1.5"/>
+      <!-- Sun / Glare diagonal rays bouncing off angled shield -->
+      <circle cx="44" cy="40" r="14" fill="none" stroke="#16171A" stroke-width="1.7"/>
+      <g stroke="#16171A" stroke-width="1.2">
+        <line x1="44" y1="18" x2="44" y2="11"/><line x1="44" y1="62" x2="44" y2="69"/>
+        <line x1="22" y1="40" x2="15" y2="40"/><line x1="66" y1="40" x2="73" y2="40"/>
+        <line x1="28" y1="24" x2="23" y2="19"/><line x1="60" y1="56" x2="65" y2="61"/>
+      </g>
+      <!-- Incoming glare beams -->
+      <g stroke="#C83E2B" stroke-width="1.35" stroke-dasharray="5 3">
+        <line x1="68" y1="52" x2="128" y2="88"/>
+        <line x1="62" y1="66" x2="116" y2="98"/>
+      </g>
+      <!-- Rain drops -->
+      <path d="M108,28 C108,28 102,40 108,43 C114,40 108,28 108,28 Z" fill="url(#hatchBlue)" stroke="#2148B8" stroke-width="1.3"/>
+      <path d="M132,22 C132,22 127,32 132,35 C137,32 132,22 132,22 Z" fill="url(#hatchBlue)" stroke="#2148B8" stroke-width="1.3"/>
+      <!-- High contrast angled screen plate -->
+      <path d="M112,118 L194,68 L202,80 L120,130 Z" fill="url(#hatch45)" stroke="#16171A" stroke-width="1.8"/>
+      <!-- Deflected clean reflection arrow -->
+      <path d="M148,80 L182,36" fill="none" stroke="#2148B8" stroke-width="1.6"/>
+      <path d="M174,38 L183,35 L181,45" fill="none" stroke="#2148B8" stroke-width="1.6"/>
+      <!-- High contrast bar indicator -->
+      <rect x="28" y="106" width="58" height="18" rx="3" fill="#16171A"/>
+      <rect x="33" y="111" width="26" height="8" rx="1.5" fill="#F8F7F4"/>
+    </g>
+    <!-- Leader line 1 -->
+    <polyline points="300,152 348,152 396,178" fill="none" stroke="#16171A" stroke-width="1.1"/>
+    <circle cx="396" cy="178" r="3.5" fill="#16171A"/>
+
+    <!-- CALLOUT 2 (BOTTOM LEFT): 150% Multilingual Elastic Text Container -->
+    <g transform="translate(76,286)">
+      <rect x="0" y="0" width="236" height="154" rx="8" fill="#FFFFFF" stroke="#16171A" stroke-width="1.5"/>
+      <!-- Base 100% container -->
+      <rect x="22" y="34" width="118" height="36" rx="6" fill="#F8F7F4" stroke="#16171A" stroke-width="1.7"/>
+      <line x1="36" y1="52" x2="124" y2="52" stroke="#16171A" stroke-width="2.4"/>
+      <!-- Expanded 150% accordion container in cobalt -->
+      <rect x="22" y="92" width="190" height="38" rx="6" fill="url(#hatchBlue)" stroke="#2148B8" stroke-width="1.9"/>
+      <line x1="36" y1="111" x2="194" y2="111" stroke="#2148B8" stroke-width="2.4"/>
+      <!-- Accordion spring folds & expansion arrows -->
+      <polyline points="140,70 152,80 144,86 158,92" fill="none" stroke="#2148B8" stroke-width="1.4"/>
+      <line x1="146" y1="52" x2="206" y2="52" stroke="#2148B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M199,47 L208,52 L199,57" fill="none" stroke="#2148B8" stroke-width="1.6"/>
+      <line x1="140" y1="22" x2="140" y2="76" stroke="#16171A" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.5"/>
+      <line x1="212" y1="22" x2="212" y2="134" stroke="#2148B8" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7"/>
+    </g>
+    <!-- Leader line 2 -->
+    <polyline points="312,360 356,360 404,264" fill="none" stroke="#2148B8" stroke-width="1.15"/>
+    <circle cx="404" cy="264" r="3.5" fill="#2148B8"/>
+
+    <!-- CALLOUT 3 (RIGHT): Asymmetric Guarded Safety Switch (Anti-Misclick) -->
+    <g transform="translate(656,126)">
+      <rect x="0" y="0" width="234" height="248" rx="8" fill="#FFFFFF" stroke="#16171A" stroke-width="1.5"/>
+      <!-- Isometric switch housing base -->
+      <path d="M54,148 L118,112 L188,150 L124,186 Z" fill="url(#hatch45)" stroke="#16171A" stroke-width="2"/>
+      <path d="M54,148 L54,174 L124,212 L188,176 L188,150" fill="#F8F7F4" stroke="#16171A" stroke-width="1.9"/>
+      <line x1="124" y1="186" x2="124" y2="212" stroke="#16171A" stroke-width="1.8"/>
+      <!-- Recessed red destructive toggle inside -->
+      <ellipse cx="121" cy="148" rx="22" ry="13" fill="#FFFFFF" stroke="#16171A" stroke-width="1.6"/>
+      <line x1="121" y1="148" x2="136" y2="122" stroke="#C83E2B" stroke-width="4.5"/>
+      <circle cx="137" cy="120" r="6" fill="#C83E2B" stroke="#16171A" stroke-width="1.4"/>
+      <!-- Hinged flip-guard protective cover raised open in vermilion -->
+      <path d="M74,132 L112,72 L166,98 L130,152" fill="url(#hatchRed)" stroke="#C83E2B" stroke-width="2.1"/>
+      <circle cx="74" cy="132" r="4.5" fill="#FFFFFF" stroke="#16171A" stroke-width="1.6"/>
+      <!-- Curved deliberate 2-step flip arc -->
+      <path d="M170,142 C192,114 186,78 154,62" fill="none" stroke="#C83E2B" stroke-width="1.7" stroke-dasharray="4 3"/>
+      <path d="M162,59 L152,61 L158,69" fill="none" stroke="#C83E2B" stroke-width="1.7"/>
+      <!-- Step dots (1. lift guard -> 2. engage) cleanly separated at top -->
+      <circle cx="38" cy="34" r="9" fill="none" stroke="#16171A" stroke-width="1.4"/>
+      <circle cx="38" cy="34" r="3" fill="#C83E2B"/>
+      <line x1="53" y1="34" x2="86" y2="34" stroke="#16171A" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <rect x="92" y="25" width="18" height="18" rx="4" fill="url(#hatchRed)" stroke="#C83E2B" stroke-width="1.5"/>
+    </g>
+    <!-- Leader line 3 -->
+    <polyline points="656,268 614,268 552,342" fill="none" stroke="#C83E2B" stroke-width="1.2"/>
+    <circle cx="552" cy="342" r="3.5" fill="#C83E2B"/>
+  </g>
+</svg>
